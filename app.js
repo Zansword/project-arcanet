@@ -417,7 +417,11 @@
         node.classList.toggle("active", idx === boundedStep);
         node.classList.toggle("passed", idx < boundedStep);
         if (idx === boundedStep) {
-          node.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          const timelineBar = node.closest(".h-timeline-bar");
+          if (timelineBar) {
+            const targetLeft = node.offsetLeft - timelineBar.clientWidth / 2 + node.offsetWidth / 2;
+            timelineBar.scrollTo({ left: Math.max(targetLeft, 0), behavior: "smooth" });
+          }
         }
       });
     }
