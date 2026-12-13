@@ -121,12 +121,74 @@
       "page.support.lead": "Voluntary support for ongoing architecture research and testing",
 
       "back.home": "Back to Home"
+    },
+    ja: {
+      "nav.intro": "紹介文",
+      "nav.overview": "概要",
+      "nav.components": "構成要素",
+      "nav.news": "お知らせ",
+      "nav.download": "ダウンロード",
+      "nav.process": "開発の歩み",
+      "nav.developer": "About Developer",
+      "nav.support": "支援",
+
+      "hero.hint": "マウスホイールで下へスクロール",
+      "pillar.arcade": "失われつつあるアーケードゲーム文化の保存と継承",
+      "pillar.board": "3Dアーケードエミュレーションに最適化されたアーキテクチャ",
+      "pillar.rollback": "1対1から4人協力まで、状況に合わせて4種類のネットコード（Lockstep・PSN・Rollback・Hybrid）を切り替える構造",
+      "pillar.community": "利用者自身がサーバーを開設し、独立したコミュニティを築ける基盤",
+      "goals.eyebrow": "Arcanet is Heading to...",
+      "goals.title": "ARCANETの目標",
+      "card1.en": "Up to 4 players netplay",
+      "card1.title": "3〜4人のマルチプレイ",
+      "card2.en": "Life to forgotten 3D Hardware",
+      "card2.title": "忘れられた3Dアーケード基板",
+      "card3.en": "Infrastructure of Arcade Netplay · Retro Communities Ark",
+      "card3.title": "アーケードネットプレイ基盤",
+      "card3.desc": "利用者が開設する追加サーバーと、世代を超えて継承されるアーケードコミュニティの箱舟（ARK）",
+      "release.eyebrow": "PROJECT ARCANET",
+      "release.title": "リリースとリポジトリ",
+      "release.desc": "最新のバイナリと各セクションの詳細は、上部メニューまたはGitHub Releasesから確認できます。",
+      "sec.download.btn": "GitHub Releasesを開く",
+
+      "page.intro.eyebrow": "MANIFESTO",
+      "page.intro.title": "紹介文",
+      "page.intro.lead": "アーケードの操作感と体験をネットワークの先にある次世代へつなぐプロジェクトの物語",
+
+      "page.overview.eyebrow": "ARCHITECTURE",
+      "page.overview.title": "概要",
+      "page.overview.lead": "決定論的ハードウェアコアとフロントエンド・ネットワーク層を分離した2層構造",
+
+      "page.components.eyebrow": "SYSTEM MODULES",
+      "page.components.title": "構成要素",
+      "page.components.lead": "フロントエンド実行ファイル、C89ハードウェアコアDLL、コミュニティ向けマッチメイキングサーバー",
+
+      "page.download.eyebrow": "RELEASES & COMPATIBILITY",
+      "page.download.title": "ダウンロード",
+      "page.download.lead": "リリース、ROMポリシー、対応ハードウェアとタイトルの案内",
+
+      "page.process.eyebrow": "ORIGIN & TIMELINE",
+      "page.process.title": "開発の歩み",
+
+      "page.developer.eyebrow": "CREATOR",
+      "page.developer.title": "開発者について",
+      "page.developer.lead": "10年以上にわたる実験と検証の記録、関連プロジェクト",
+
+      "page.support.eyebrow": "SUPPORT",
+      "page.support.title": "支援",
+      "page.support.lead": "継続的なアーキテクチャ研究とテスト環境を支える方法",
+
+      "back.home": "ホームへ戻る"
     }
   };
 
   function applyLanguage(lang) {
-    const targetLang = I18N[lang] ? lang : "ko";
-    localStorage.setItem(STORAGE_KEY, targetLang);
+    const requestedLang = I18N[lang] ? lang : "ko";
+    const languageBlocks = document.querySelectorAll("[data-lang-block]");
+    const hasRequestedBlock = !languageBlocks.length || document.querySelector(`[data-lang-block="${requestedLang}"]`);
+    const targetLang = hasRequestedBlock ? requestedLang : "ko";
+
+    localStorage.setItem(STORAGE_KEY, requestedLang);
     document.documentElement.lang = targetLang;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -136,7 +198,7 @@
       }
     });
 
-    document.querySelectorAll("[data-lang-block]").forEach((block) => {
+    languageBlocks.forEach((block) => {
       block.style.display = block.getAttribute("data-lang-block") === targetLang ? "" : "none";
     });
 
@@ -165,6 +227,7 @@
   const abroRows = document.querySelectorAll("#hero-stage .abro-row[data-seq]");
 
   let activeHeroStep = -1;
+  let activeHeroBackground = "";
 
   function updateHeroSubProgress(stepProgress) {
     if (!introSequence) return;
@@ -178,26 +241,44 @@
     });
   }
 
-  function applyHeroBackground(layerEl) {
+  function applyHeroBackground(layerEl, stepProgress = 0) {
     if (!bgShowcaseImage || !layerEl) return;
-    const imgUrl = (layerEl.getAttribute("data-bg-image") || "").trim();
+
+    const imageList = (layerEl.getAttribute("data-bg-images") || "")
+      .split("|")
+      .map((url) => url.trim())
+      .filter(Boolean);
+    const singleImage = (layerEl.getAttribute("data-bg-image") || "").trim();
+    const imageUrls = imageList.length ? imageList : singleImage ? [singleImage] : [];
+    const imageIndex = imageUrls.length > 1 && stepProgress >= 0.5 ? 1 : 0;
+    const imgUrl = imageUrls[imageIndex] || "";
+
+    bgShowcaseImage.classList.toggle("is-contain", layerEl.getAttribute("data-bg-mode") === "contain");
+    bgShowcaseImage.classList.toggle("is-logo-sheet", layerEl.getAttribute("data-bg-mode") === "contain");
+
     if (!imgUrl) {
+      activeHeroBackground = "";
       bgShowcaseImage.classList.remove("is-visible");
       return;
     }
+    if (imgUrl === activeHeroBackground) return;
 
+    activeHeroBackground = imgUrl;
+    bgShowcaseImage.classList.remove("is-visible");
     const probe = new Image();
     probe.onload = () => {
+      if (imgUrl !== activeHeroBackground) return;
       bgShowcaseImage.style.backgroundImage = `url("${imgUrl}")`;
-      bgShowcaseImage.classList.add("is-visible");
+      requestAnimationFrame(() => bgShowcaseImage.classList.add("is-visible"));
     };
     probe.onerror = () => {
+      if (imgUrl === activeHeroBackground) activeHeroBackground = "";
       bgShowcaseImage.classList.remove("is-visible");
     };
     probe.src = imgUrl;
   }
 
-  function applyHeroStep(nextStep) {
+  function applyHeroStep(nextStep, stepProgress = 0) {
     if (!heroLayers.length) return;
     const bounded = Math.min(Math.max(nextStep, 0), heroLayers.length - 1);
 
@@ -209,8 +290,8 @@
       heroDots.forEach((dot, idx) => {
         dot.classList.toggle("active", idx === bounded);
       });
-      applyHeroBackground(heroLayers[bounded]);
     }
+    applyHeroBackground(heroLayers[bounded], stepProgress);
   }
 
   function handleHeroScroll() {
@@ -230,7 +311,7 @@
     const step = Math.floor(exactIndex);
     const stepLocalProgress = exactIndex - step;
 
-    applyHeroStep(step);
+    applyHeroStep(step, stepLocalProgress);
     updateHeroSubProgress(step === 0 ? stepLocalProgress : 1);
   }
 
@@ -380,30 +461,41 @@
     });
   });
 
+  let processWheelTotal = 0;
+  let processWheelLockedUntil = 0;
+
   window.addEventListener(
     "wheel",
     (e) => {
-      if (!processStage || !hSlides.length) return;
+      if (!processStage || !hSlides.length || e.ctrlKey) return;
+
       const rect = processStage.getBoundingClientRect();
-      const inStage = rect.top <= 0 && rect.bottom > window.innerHeight;
-      if (!inStage) return;
+      const inStage = rect.top <= 2 && rect.bottom >= window.innerHeight - 2;
+      if (!inStage || Math.abs(e.deltaY) < 1) return;
 
-      const activeSlide = hSlides[activeProcessStep] || document.querySelector(".h-slide.active");
-      const textBox = activeSlide ? activeSlide.querySelector(".h-text-box") : null;
-      if (!textBox) return;
+      const direction = Math.sign(e.deltaY);
+      const currentStep = Math.min(Math.max(activeProcessStep, 0), hSlides.length - 1);
+      const targetStep = currentStep + direction;
+      const atStart = targetStep < 0;
+      const atEnd = targetStep >= hSlides.length;
+      if (atStart || atEnd) return;
 
-      const canScroll = textBox.scrollHeight > textBox.clientHeight + 1;
-      if (!canScroll) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now < processWheelLockedUntil) return;
 
-      const scrollingDown = e.deltaY > 0;
-      const scrollingUp = e.deltaY < 0;
-      const atBottom = textBox.scrollTop + textBox.clientHeight >= textBox.scrollHeight - 1;
-      const atTop = textBox.scrollTop <= 0;
+      if (Math.sign(processWheelTotal) !== direction) processWheelTotal = 0;
+      processWheelTotal += e.deltaY;
+      if (Math.abs(processWheelTotal) < 28) return;
 
-      if ((scrollingDown && !atBottom) || (scrollingUp && !atTop)) {
-        e.preventDefault();
-        textBox.scrollTop += e.deltaY;
-      }
+      processWheelTotal = 0;
+      processWheelLockedUntil = now + 650;
+      const scrollable = processStage.offsetHeight - window.innerHeight;
+      const stepRatio = targetStep / (hSlides.length - 1);
+      window.scrollTo({
+        top: processStage.offsetTop + scrollable * stepRatio,
+        behavior: "smooth"
+      });
     },
     { passive: false }
   );

@@ -31,17 +31,17 @@
         <button type="button" class="lang-btn active" data-lang="ko">KO</button>
         <span class="divider">/</span>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <span class="divider">/</span>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
       </div>
     </div>
   </header>
 
-  <main class="subpage-main">
+  <main class="subpage-main intro-page">
+    <div class="intro-page-backdrop" aria-hidden="true"></div>
     <div class="container">
       <span class="section-eyebrow" data-i18n="page.intro.eyebrow"></span>
       <h1 data-i18n="page.intro.title"></h1>
-      <p class="subpage-lead" data-i18n="page.intro.lead"></p>
-
-      
       <article class="subpage-card">
         <div class="prose-block" data-lang-block="ko">
           <p><strong>ARCANET</strong> 프로젝트는 <em>Arcade</em>와 <em>Network</em>를 줄인 합성어로, 네트워크 통신을 통해 아케이드 게임을 원격으로 입력을 교환하며 플레이하기 위한 에뮬레이터 프로젝트입니다.</p>
@@ -57,7 +57,7 @@
             에뮬레이터 개발자들에게 요구해도 들어주지 않았던 제 염원을 AI라는 도구와 함께 제가 보고 듣고, 경험했던 것들을 끌어내어 만들어낸 대답. 그것이 <strong>ARCANET</strong>입니다.
           </div>
           <p>저도 사람이기에, 완벽하다고 말하지 않겠습니다. 그러나 먼 훗날의 세대들이 그들의 다음 세대에게 남겨줄 ARCANET을 위해서, 제가 생각할 수 있는 모든 것을 담아보았습니다.</p>
-          <p>모든 게임을 전부 다루지는 못하겠지만, 적어도 제가 사랑했던 메탈슬러그 시리즈와 그 과정에서 만난 모든 인연들에게 조금이나마 도움이 될 수 있기를 조금이나마 바랍니다.</p>		  
+          <p>모든 게임을 전부 다루지는 못하겠지만, 적어도 제가 사랑했던 메탈슬러그 시리즈와 그 과정에서 만난 모든 인연들에게 조금이나마 도움이 될 수 있기를 바랍니다.</p>		  
           <p><strong>미래의 플레이어 여러분, 당신들의 다음 세대를 잘 부탁합니다.</strong></p>
 
           <div class="signature-block">
@@ -78,7 +78,28 @@
           </div>
           <p>Since I'm human too, I won't say it's perfect. But for the ARCANET that future generations will leave to their next, I have put together everything I could think of.</p>
           <p>I can’t cover every game, but I hope this can be of some help to the Metal Slug series I loved and to everyone I met along the way.</p>		  
-          <p><strong>Players of the future—I leave the next generation in your hands.</strong></p>
+          <p><strong>To the players of the future: please carry the next generation forward with care.</strong></p>
+
+          <div class="signature-block">
+            <span class="signature-date">In 2026, Since 2013.07</span>
+            <span class="signature-author">- Solo Developer Project Arcanet - Chamcham425 aka Zansword -</span>
+          </div>
+        </div>
+
+        <div class="prose-block" data-lang-block="ja" style="display:none;">
+          <p><strong>ARCANET</strong> は、<em>Arcade</em> と <em>Network</em> を組み合わせた名称です。ネットワークを通じて入力を遠隔で交換し、アーケードゲームを一緒に遊べるようにするエミュレータープロジェクトです。</p>
+          <p>この目的のプログラムを私が最初に作ったわけではありません。2000年代、アーケードエミュレーションの出発点だったMAMEが活発に開発されていた時代に登場しました。当時の通信環境では近隣地域での接続が限界でしたが、その壁を最初に越えたのが、Rollbackネットコードとともに現れた<strong>GGPO</strong>でした。</p>
+          <p>その後、アーケードエミュレーターは大きく進化し、MAMEでもPSX系CPUを多用した3Dアーケード基板のエミュレーションが次第に利用可能になりました。しかし、MAMEの内部構造は複雑化し、Rollbackネットコードによる状態の保存と復元が実用的な形で行いにくくなっていきました。これは、MAMEで唯一の主要な通信手段だった<strong>Kaillera</strong>との互換性が失われ始めた時期とも重なります。</p>
+          <p>さらに、2015年にコンピューター向けエミュレーター<strong>「MESS」</strong>がMAMEへ本格統合されてからは、性能よりも精密さが優先される傾向が強まり、MAMEはオンライン対戦用途では扱いにくくなりました。その役割を担ったのが、GGPOを採用した<strong>Final Burn Alpha</strong>です。一方で、軽量かつ実用的な構造を重視したFinal Burn Alphaは、当時のMAMEでも難題だった3D基板を対象外とし、検証済みの2D基板に集中しました。その結果、3Dアーケードゲームのネットワーク環境は徐々に取り残されていきました。</p>
+          <p>私の出発点は、NEO GEOの<strong>メタルスラッグ</strong>シリーズを、処理遅延のないRollbackネットコードで遊べるようにすることでした。観戦や途中参加も自由に行え、Kailleraのように利用者自身がコミュニティを築きながら、この世代を超えて次の世代も一緒に遊べる環境を残したいと考えました。</p>
+          <p>その途中で、<strong>「鉄拳タッグトーナメント」</strong>というゲームをきっかけに、一人の熱心なプレイヤーと出会いました。2020年の3Dアーケードコミュニティが、まだ2000年代のKailleraの時代に留まっていることを知ったのです。当時、私の3Dアーケードへの関心は高くありませんでしたが、個人ブログまで訪れてくれたその熱意に心を動かされ、<strong>Namco System 12</strong>を含む3D基板のエミュレーション調査を始めました。<span class="inline-note">（詳しい経緯は<a href="process.html">開発過程</a>をご覧ください。）</span></p>
+          <div class="highlight-quote">
+            遅延のないメタルスラッグの遠隔プレイ、安定した3〜4人のマルチプレイ、忘れられた3Dアーケード基板を長く接続し続けるRollbackネットコード基盤。<br /><br />
+            エミュレーター開発者に願っても実現できなかったものを、AIという道具とともに、私が見聞きし経験してきたすべてを引き出して作り上げた答え。それが<strong>ARCANET</strong>です。
+          </div>
+          <p>私も一人の人間です。完璧だとは言いません。しかし、遠い将来の世代がその次の世代へ受け継ぐARCANETのために、考え得る限りのものを詰め込みました。</p>
+          <p>すべてのゲームを扱うことはできませんが、少なくとも私が愛したメタルスラッグシリーズと、その過程で出会った人々の助けになることを願っています。</p>
+          <p><strong>未来のプレイヤーの皆さん、次の世代への継承をお願いします。</strong></p>
 
           <div class="signature-block">
             <span class="signature-date">In 2026, Since 2013.07</span>

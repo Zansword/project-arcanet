@@ -278,6 +278,17 @@ img {
   transform: scale(1);
 }
 
+.bg-showcase-image.is-contain {
+  background-size: min(1400px, 92vw) auto;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.bg-showcase-image.is-logo-sheet.is-visible {
+  opacity: 0.46;
+  filter: saturate(0.88);
+}
+
 .bg-vignette-overlay {
   position: absolute;
   inset: 0;
@@ -543,6 +554,31 @@ img {
 /* ==========================================================================
    SUBPAGES — 공통 카드, 타이포그래피, 그리드 및 애니메이션
    ========================================================================== */
+
+.intro-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-page-backdrop {
+  position: fixed;
+  inset: var(--nav-height) 0 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(180deg, rgba(11, 13, 16, 0.42), rgba(11, 13, 16, 0.94)),
+    radial-gradient(circle at 50% 20%, rgba(59, 130, 246, 0.12), transparent 58%),
+    url("assets/introduction/intro.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.65);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.intro-page > .container {
+  position: relative;
+  z-index: 1;
+}
 
 .subpage-main {
   flex: 1;
@@ -1135,6 +1171,20 @@ img {
   background: #07090c;
 }
 
+.h-media-box.h-media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.h-media-box.h-media-pair img {
+  min-width: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #07090c;
+}
+
 .media-placeholder {
   width: 100%;
   height: 100%;
@@ -1442,6 +1492,11 @@ button.timeline-link {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(150px, 0.85fr) minmax(0, 1.35fr);
     gap: 12px;
+  }
+
+  .h-media-box.h-media-pair {
+    gap: 6px;
+    padding: 6px;
   }
 
   .h-text-box {
