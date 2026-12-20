@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>다운로드 — Project Arcanet</title>
+  <link rel="icon" href="../assets/resources/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../assets/resources/arcanet-app-icon.svg" />
+  <link rel="apple-touch-icon" href="../assets/resources/arcanet-icon-180.png" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="top-nav">
     <div class="nav-inner">
       <a href="../index.html" class="brand-logo" aria-label="Project Arcanet Home">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
-          <circle cx="12" cy="12" r="3"></circle>
-        </svg>
+        <img class="brand-symbol" src="../assets/resources/arcanet-symbol.svg" alt="" aria-hidden="true" />
         <span class="brand-name">ARCANET</span>
       </a>
 
@@ -39,7 +39,6 @@
     <div class="container">
       <span class="section-eyebrow" data-i18n="page.download.eyebrow"></span>
       <h1 data-i18n="page.download.title"></h1>
-      <p class="subpage-lead" data-i18n="page.download.lead"></p>
 
       
       <!-- 상단 중앙 다운로드 바로가기 -->
@@ -70,124 +69,31 @@
         </div>
       </section>
 
-      <!-- 2. 설치 및 사용법 -->
-      <section class="subpage-card">
+      <!-- 3. 지원 하드웨어 -->
+      <section class="subpage-card" id="supported-hardware">
         <div data-lang-block="ko">
-          <h2 class="section-heading">설치 및 사용법</h2>
-          <ul class="component-list">
-            <li>
-              <strong>ROM 정책 안내</strong>
-              프로젝트 ARCANET은 합법적인 경로로 확보한 ROM을 최우선 목표로 지원합니다. MAME를 기본 베이스로 참고하였으나 직접 ROM 파일을 제공하지 않으며, 공식 구매 소프트웨어에서 ROM을 추출해 활용할 수 있는 안내와 도구는 릴리즈 및 안내를 통해 함께 제공할 예정입니다.
-            </li>
-            <li>
-              <strong>설치 및 상세 설정 가이드</strong>
-              이미지를 곁들인 단계별 설치 및 네트워크 설정 가이드는 현재 일부 아키텍처 조정 작업이 마무리되는 대로 순차적으로 업데이트될 예정입니다.
-            </li>
-          </ul>
+          <h2 class="section-heading">지원 하드웨어</h2>
+          <p class="release-desc">ARCANET 코어가 대상으로 하는 아케이드 기판 계열입니다. 게임 타이틀별 지원 상태는 각 릴리즈 상세 정보에서 확인할 수 있습니다.</p>
         </div>
         <div data-lang-block="en" style="display:none;">
-          <h2 class="section-heading">Setup &amp; Usage</h2>
-          <ul class="component-list">
-            <li>
-              <strong>ROM Policy</strong>
-              Project ARCANET prioritizes legally obtained ROMs. No ROM files are distributed directly; official purchase links and extraction utilities will be provided alongside releases.
-            </li>
-            <li>
-              <strong>Installation &amp; Configuration Guide</strong>
-              Illustrated step-by-step installation and netplay setup guides are currently on hold while final architectural refinements are completed.
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 3. 지원 게임 및 하드웨어 검색 -->
-      <section class="subpage-card" id="supported-games">
-        <div data-lang-block="ko">
-          <h2 class="section-heading">지원 게임 및 하드웨어 검색</h2>
-          <p class="release-desc">게임 제목(한글·영문)이나 아케이드 기판 이름으로 빠르게 검색하고 필터링할 수 있습니다. 릴리즈 업데이트에 따라 지원 목록이 계속 추가됩니다.</p>
-        </div>
-        <div data-lang-block="en" style="display:none;">
-          <h2 class="section-heading">Supported Games &amp; Hardware Search</h2>
-          <p class="release-desc">Search and filter titles by game name or arcade board hardware. Entries expand as new builds are released.</p>
+          <h2 class="section-heading">Supported Hardware</h2>
+          <p class="release-desc">Arcade hardware families targeted by ARCANET cores. See each release for title-specific status.</p>
         </div>
 
-        <div class="compat-toolbar">
-          <input
-            type="search"
-            id="compat-search-input"
-            class="compat-search-input"
-            placeholder="게임 이름 또는 하드웨어 검색 (예: 메탈슬러그, 철권3, System 12, Neo Geo)..."
-            aria-label="Search supported games or hardware"
-          />
-
-          <div class="compat-filter-row">
-            <div class="compat-chips" role="group" aria-label="Hardware filter">
-              <button type="button" class="filter-chip active" data-board="ALL">ALL</button>
-              <button type="button" class="filter-chip" data-board="NEO GEO">NEO GEO</button>
-              <button type="button" class="filter-chip" data-board="SYSTEM 12">SYSTEM 12</button>
-              <button type="button" class="filter-chip" data-board="ZN-1 / ZN-2">ZN-1 / ZN-2</button>
-            </div>
-            <span class="compat-count" id="compat-count"></span>
-          </div>
-        </div>
-
-        <div class="compat-table-wrap">
-          <table class="compat-table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Hardware</th>
-                <th>Netplay</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody id="compat-tbody">
-              <tr data-board="NEO GEO" data-search="메탈슬러그 metal slug 1 2 x 3 4 5 neo geo mvs">
-                <td><strong>메탈슬러그 시리즈 (Metal Slug 1–5 / X)</strong></td>
-                <td><span class="board-badge">NEO GEO</span></td>
-                <td><span class="status-badge playable">Rollback / 2P+</span></td>
-                <td>오버클럭 옵션 및 관전·중도 참여 대상 타이틀</td>
-              </tr>
-              <tr data-board="NEO GEO" data-search="더 킹 오브 파이터즈 kof 94 95 96 97 98 99 2000 2001 2002 2003 king of fighters neo geo">
-                <td><strong>더 킹 오브 파이터즈 시리즈 (KOF '94–2003)</strong></td>
-                <td><span class="board-badge">NEO GEO</span></td>
-                <td><span class="status-badge playable">Rollback</span></td>
-                <td>네오지오 대전 격투 라인업</td>
-              </tr>
-              <tr data-board="SYSTEM 12" data-search="철권3 tekken 3 namco system 12">
-                <td><strong>철권 3 (Tekken 3)</strong></td>
-                <td><span class="board-badge">SYSTEM 12</span></td>
-                <td><span class="status-badge playable">60fps / Core</span></td>
-                <td>Namco System 12 기판 코어 검증 타이틀</td>
-              </tr>
-              <tr data-board="SYSTEM 12" data-search="철권 태그 토너먼트 tekken tag tournament ttt namco system 12">
-                <td><strong>철권 태그 토너먼트 (Tekken Tag Tournament)</strong></td>
-                <td><span class="board-badge">SYSTEM 12</span></td>
-                <td><span class="status-badge playable">60fps / Core</span></td>
-                <td>Namco System 12 대표 3D 대전 타이틀</td>
-              </tr>
-              <tr data-board="SYSTEM 12" data-search="소울 칼리버 soul calibur namco system 12">
-                <td><strong>소울 칼리버 (Soul Calibur)</strong></td>
-                <td><span class="board-badge">SYSTEM 12</span></td>
-                <td><span class="status-badge playable">60fps / Core</span></td>
-                <td>Namco System 12 기판 검증 타이틀</td>
-              </tr>
-              <tr data-board="SYSTEM 12" data-search="파이팅 레이어 fighting layer namco system 12">
-                <td><strong>파이팅 레이어 (Fighting Layer)</strong></td>
-                <td><span class="board-badge">SYSTEM 12</span></td>
-                <td><span class="status-badge testing">Verification</span></td>
-                <td>System 12 추가 호환성 및 멀티플레이 검증 대상</td>
-              </tr>
-              <tr data-board="ZN-1 / ZN-2" data-search="블러디 로어 2 bloody roar 2 sony zn-1 zn-2">
-                <td><strong>블러디 로어 2 (Bloody Roar 2)</strong></td>
-                <td><span class="board-badge">ZN-1 / ZN-2</span></td>
-                <td><span class="status-badge testing">Expanding</span></td>
-                <td>Sony ZN-1 / ZN-2 아키텍처 확장 대상</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="compat-empty" id="compat-empty" style="display:none;">
-            검색 조건에 맞는 게임이나 하드웨어가 없습니다. 다른 키워드나 전체(ALL) 필터를 선택해 보세요.
+        <div class="hardware-grid" aria-label="Supported arcade hardware">
+          <div class="hardware-card"><span>SNK</span><strong>NEO GEO</strong></div>
+          <div class="hardware-card"><span>CAPCOM</span><strong>CPS-1</strong></div>
+          <div class="hardware-card"><span>CAPCOM</span><strong>CPS-2</strong></div>
+          <div class="hardware-card"><span>IREM</span><strong>M92</strong></div>
+          <div class="hardware-card"><span>SEIBU</span><strong>SPI SYSTEM</strong></div>
+          <div class="hardware-card"><span>NAMCO</span><strong>SYSTEM 11</strong></div>
+          <div class="hardware-card"><span>NAMCO</span><strong>SYSTEM 12</strong></div>
+          <div class="hardware-card"><span>CAPCOM / SONY</span><strong>ZN-1 / ZN-2</strong></div>
+          <div class="hardware-card"><span>IGS</span><strong>PGM</strong></div>
+          <div class="hardware-card"><span>EOLITH</span><strong>VEGA / EOLITH</strong></div>
+          <div class="hardware-card"><span>TOAPLAN</span><strong>TOAPLAN</strong></div>
+          <div class="hardware-card hardware-coming-soon hardware-obscured" aria-label="Coming Soon">
+            <strong>COMING SOON</strong>
           </div>
         </div>
       </section>
@@ -208,6 +114,7 @@
   </main>
 
   <footer class="site-footer">
+    <img class="footer-brand" src="../assets/resources/arcanet-logo-monochrome.svg" alt="Project Arcanet" />
     <p>&copy; 2026 Project Arcanet. All rights reserved.</p>
   </footer>
 

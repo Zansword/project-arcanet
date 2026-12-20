@@ -47,9 +47,13 @@
       "page.components.title": "구성요소",
       "page.components.lead": "프론트엔드 실행 파일, C89 하드웨어 코어 DLL, 커뮤니티 호스팅 매치메이킹 서버",
 
-      "page.download.eyebrow": "RELEASES & COMPATIBILITY",
+      "page.news.eyebrow": "RELEASES & UPDATES",
+      "page.news.title": "소식",
+      "page.news.lead": "새 릴리즈, 업데이트 내역 및 다운로드 안내",
+
+      "page.download.eyebrow": "RELEASES & HARDWARE",
       "page.download.title": "다운로드",
-      "page.download.lead": "릴리즈 다운로드 안내, ROM 정책 및 지원 하드웨어/타이틀 현황",
+      "page.download.lead": "릴리즈 다운로드, 설치 안내 및 지원 하드웨어 현황",
 
       "page.process.eyebrow": "ORIGIN & TIMELINE",
       "page.process.title": "개발 과정",
@@ -105,9 +109,13 @@
       "page.components.title": "Components",
       "page.components.lead": "Frontend executable, C89 hardware core DLLs, and community matchmaking server",
 
-      "page.download.eyebrow": "RELEASES & COMPATIBILITY",
+      "page.news.eyebrow": "RELEASES & UPDATES",
+      "page.news.title": "News",
+      "page.news.lead": "New releases, update notes, and download links",
+
+      "page.download.eyebrow": "RELEASES & HARDWARE",
       "page.download.title": "Download",
-      "page.download.lead": "Release links, ROM policy, and supported hardware & titles",
+      "page.download.lead": "Release downloads, setup guidance, and supported hardware",
 
       "page.process.eyebrow": "ORIGIN & TIMELINE",
       "page.process.title": "Development Process",
@@ -163,9 +171,13 @@
       "page.components.title": "構成要素",
       "page.components.lead": "フロントエンド実行ファイル、C89ハードウェアコアDLL、コミュニティ向けマッチメイキングサーバー",
 
-      "page.download.eyebrow": "RELEASES & COMPATIBILITY",
+      "page.news.eyebrow": "RELEASES & UPDATES",
+      "page.news.title": "お知らせ",
+      "page.news.lead": "新しいリリース、更新内容、ダウンロード案内",
+
+      "page.download.eyebrow": "RELEASES & HARDWARE",
       "page.download.title": "ダウンロード",
-      "page.download.lead": "リリース、ROMポリシー、対応ハードウェアとタイトルの案内",
+      "page.download.lead": "リリース、導入案内、対応ハードウェアの情報",
 
       "page.process.eyebrow": "ORIGIN & TIMELINE",
       "page.process.title": "開発の歩み",
@@ -434,7 +446,7 @@
 
   function handleProcessScroll() {
     if (!processStage || !hSlides.length) return;
-    const scrollable = processStage.offsetHeight - window.innerHeight;
+    const scrollable = processStage.offsetHeight - processViewportHeight();
     if (scrollable <= 0) return;
 
     const scrolled = window.scrollY - processStage.offsetTop;
@@ -454,19 +466,32 @@
       const targetStep = Number(node.getAttribute("data-step"));
       if (Number.isNaN(targetStep) || !processStage || !hSlides.length) return;
 
-      const scrollable = processStage.offsetHeight - window.innerHeight;
-      const stepRatio = hSlides.length > 1 ? targetStep / (hSlides.length - 1) : 0;
-      const targetScrollY = processStage.offsetTop + scrollable * stepRatio;
-
-      window.scrollTo({
-        top: targetScrollY,
-        behavior: "smooth"
-      });
+      scrollToProcessStep(targetStep);
     });
   });
 
   let processWheelTotal = 0;
   let processWheelLockedUntil = 0;
+
+  function processViewportHeight() {
+    return Math.max(document.documentElement.clientHeight || window.innerHeight, 1);
+  }
+
+  function scrollToProcessStep(targetStep, animateScroll = false) {
+    if (!processStage || !hSlides.length) return;
+    const boundedStep = Math.min(Math.max(targetStep, 0), hSlides.length - 1);
+    const scrollable = processStage.offsetHeight - processViewportHeight();
+    const stepRatio = hSlides.length > 1 ? boundedStep / (hSlides.length - 1) : 0;
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    if (!animateScroll) root.style.scrollBehavior = "auto";
+    window.scrollTo({
+      top: processStage.offsetTop + scrollable * stepRatio,
+      behavior: animateScroll ? "smooth" : "auto"
+    });
+    if (!animateScroll) root.style.scrollBehavior = previousScrollBehavior;
+    applyProcessStep(boundedStep, stepRatio);
+  }
 
   window.addEventListener(
     "wheel",
@@ -494,15 +519,78 @@
 
       processWheelTotal = 0;
       processWheelLockedUntil = now + 650;
-      const scrollable = processStage.offsetHeight - window.innerHeight;
-      const stepRatio = targetStep / (hSlides.length - 1);
-      window.scrollTo({
-        top: processStage.offsetTop + scrollable * stepRatio,
-        behavior: "smooth"
-      });
+      scrollToProcessStep(targetStep);
     },
     { passive: false }
   );
+
+  let processTouchStartX = 0;
+  let processTouchStartY = 0;
+  let processTouchStartStep = 0;
+  let processTouchActive = false;
+  let processTouchTextBox = null;
+  let processTouchNativeScroll = false;
+
+  processStage?.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!window.matchMedia("(max-width: 820px)").matches || e.touches.length !== 1) return;
+      if (e.target.closest("a, button, iframe, input, textarea, select")) return;
+
+      const rect = processStage.getBoundingClientRect();
+      processTouchActive = rect.top <= 2 && rect.bottom >= processViewportHeight() - 2;
+      if (!processTouchActive) return;
+
+      processTouchStartX = e.touches[0].clientX;
+      processTouchStartY = e.touches[0].clientY;
+      processTouchStartStep = Math.min(Math.max(activeProcessStep, 0), hSlides.length - 1);
+      processTouchTextBox = e.target.closest(".h-text-box");
+      processTouchNativeScroll = false;
+    },
+    { passive: true }
+  );
+
+  processStage?.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!processTouchActive || e.touches.length !== 1) return;
+      const deltaX = e.touches[0].clientX - processTouchStartX;
+      const deltaY = e.touches[0].clientY - processTouchStartY;
+      if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+
+      if (processTouchTextBox) {
+        const canScroll = processTouchTextBox.scrollHeight > processTouchTextBox.clientHeight + 1;
+        const scrollingDown = deltaY < 0;
+        const atBottom = processTouchTextBox.scrollTop + processTouchTextBox.clientHeight >= processTouchTextBox.scrollHeight - 1;
+        const atTop = processTouchTextBox.scrollTop <= 0;
+        if (canScroll && ((scrollingDown && !atBottom) || (!scrollingDown && !atTop))) {
+          processTouchNativeScroll = true;
+          return;
+        }
+      }
+
+      const leavingStage =
+        (processTouchStartStep === 0 && deltaY > 0) ||
+        (processTouchStartStep === hSlides.length - 1 && deltaY < 0);
+      if (!leavingStage) e.preventDefault();
+    },
+    { passive: false }
+  );
+
+  processStage?.addEventListener("touchend", (e) => {
+    if (!processTouchActive || !e.changedTouches.length) return;
+    processTouchActive = false;
+    if (processTouchNativeScroll) return;
+
+    const deltaY = e.changedTouches[0].clientY - processTouchStartY;
+    const deltaX = e.changedTouches[0].clientX - processTouchStartX;
+    if (Math.abs(deltaY) < 45 || Math.abs(deltaY) <= Math.abs(deltaX)) return;
+
+    const direction = deltaY < 0 ? 1 : -1;
+    const targetStep = processTouchStartStep + direction;
+    if (targetStep < 0 || targetStep >= hSlides.length) return;
+    scrollToProcessStep(targetStep);
+  });
 
   if (processStage && hSlides.length) {
     window.addEventListener("scroll", handleProcessScroll, { passive: true });
@@ -511,7 +599,79 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. 유튜브 팝업 모달 제어 (#yt-modal)
+  // 4. GitHub 릴리즈 피드 (#release-feed, legacy pages only)
+  // ------------------------------------------------------------------------
+  const releaseFeed = document.getElementById("release-feed");
+  const releaseFallback = document.getElementById("release-fallback");
+
+  if (releaseFeed) {
+    fetch("https://api.github.com/repos/Zansword/project-arcanet/releases?per_page=8", {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`GitHub release request failed: ${response.status}`);
+        return response.json();
+      })
+      .then((releases) => {
+        if (!Array.isArray(releases) || !releases.length) throw new Error("No releases found");
+        releaseFeed.replaceChildren();
+
+        releases.forEach((release) => {
+          const article = document.createElement("article");
+          article.className = "news-post release-item";
+
+          const meta = document.createElement("div");
+          meta.className = "news-meta";
+          const type = document.createElement("span");
+          type.className = "news-tag";
+          type.textContent = release.prerelease ? "PRE-RELEASE" : "RELEASE";
+          const date = document.createElement("span");
+          date.textContent = release.published_at
+            ? new Date(release.published_at).toLocaleDateString(document.documentElement.lang || "ko")
+            : release.tag_name;
+          meta.append(type, date);
+
+          const title = document.createElement("h3");
+          title.className = "news-title";
+          title.textContent = release.name || release.tag_name;
+
+          const body = document.createElement("p");
+          body.className = "news-body";
+          const summary = (release.body || "").replace(/[#>*_`]/g, " ").replace(/\s+/g, " ").trim();
+          body.textContent = summary.length > 260 ? `${summary.slice(0, 257)}…` : summary || release.tag_name;
+
+          const actions = document.createElement("div");
+          actions.className = "release-actions";
+          const detail = document.createElement("a");
+          detail.className = "timeline-link";
+          detail.href = release.html_url;
+          detail.target = "_blank";
+          detail.rel = "noopener";
+          detail.textContent = document.documentElement.lang === "en" ? "Release details" : "상세 정보";
+
+          const asset = Array.isArray(release.assets) && release.assets.length
+            ? release.assets[0]
+            : null;
+          const download = document.createElement("a");
+          download.className = "timeline-link accent-link";
+          download.href = asset ? asset.browser_download_url : release.html_url;
+          download.target = "_blank";
+          download.rel = "noopener";
+          download.textContent = document.documentElement.lang === "en" ? "Download" : "다운로드";
+          actions.append(detail, download);
+
+          article.append(meta, title, body, actions);
+          releaseFeed.append(article);
+        });
+      })
+      .catch(() => {
+        releaseFeed.hidden = true;
+        if (releaseFallback) releaseFallback.hidden = false;
+      });
+  }
+
+  // ------------------------------------------------------------------------
+  // 5. 유튜브 팝업 모달 제어 (#yt-modal)
   // ------------------------------------------------------------------------
   const modal = document.getElementById("yt-modal");
   const iframe = document.getElementById("yt-modal-iframe");
