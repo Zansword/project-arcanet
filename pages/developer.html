@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Developer — Project Arcanet</title>
+  <link rel="icon" href="../assets/resources/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../assets/resources/arcanet-app-icon.svg" />
+  <link rel="apple-touch-icon" href="../assets/resources/arcanet-icon-180.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Project Arcanet Home">
+        <img class="brand-symbol" src="../assets/resources/arcanet-symbol.svg" alt="" aria-hidden="true" />
+        <span class="brand-name">ARCANET</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="intro.html" data-i18n="nav.intro">소개문</a>
+        <a href="overview.html" data-i18n="nav.overview">설명</a>
+        <a href="news.html" data-i18n="nav.news">소식</a>
+        <a href="download.html" data-i18n="nav.download">다운로드</a>
+        <a href="process.html" data-i18n="nav.process">개발 과정</a>
+        <a href="developer.html" class="active" data-i18n="nav.developer">About Developer</a>
+        <a href="support.html" data-i18n="nav.support">후원</a>
+      </nav>
+
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+        <span class="divider">/</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <span class="section-eyebrow" data-i18n="page.developer.eyebrow"></span>
+      <h1 data-i18n="page.developer.title"></h1>
+
+      
+      <section class="subpage-card">
+        <div class="dev-header">
+          <span class="dev-aka">DEVELOPER</span>
+          <h2 class="dev-name">chamcham425 <span style="font-weight:500; color:var(--text-secondary);">AKA Zansword</span></h2>
+          <p class="release-desc dev-intro" data-lang-block="ko">생각나는 아이디어가 있다면 실제로 테스트해보는 걸 좋아하는 사람입니다.</p>
+          <p class="release-desc dev-intro" data-lang-block="en" style="display:none;">Someone who enjoys putting ideas to the test in real code and hardware.</p>
+        </div>
+
+        <div class="social-grid">
+          <a href="https://github.com/Zansword" target="_blank" rel="noopener" class="social-item">
+            <span class="social-label">GitHub</span>
+            <span class="social-value">github.com/Zansword</span>
+          </a>
+          <a href="https://www.youtube.com/@chamcham4252" target="_blank" rel="noopener" class="social-item">
+            <span class="social-label">YouTube</span>
+            <span class="social-value">Dev Test Video channel</span>
+          </a>
+          <a href="mailto:projectarcanet@gmail.com" class="social-item">
+            <span class="social-label">Gmail</span>
+            <span class="social-value">projectarcanet@gmail.com</span>
+          </a>
+          <a href="https://chamcham425.blogspot.com/" target="_blank" rel="noopener" class="social-item">
+            <span class="social-label">Blogger</span>
+            <span class="social-value">참철이's Memory Archive</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="subpage-card">
+        <h2 class="section-heading">Projects</h2>
+        <ul class="component-list">
+          <li>
+            <strong><a href="https://github.com/Zansword/fightcade-fbneo-overclock" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">Fightcade overclock Edition</a></strong>
+            Fightcade 2 FBNeo 환경에 오버클럭 옵션을 이식한 커스텀 빌드
+          </li>
+          <li>
+            <strong><a href="https://github.com/Zansword/Fightcade_P2P_Launcher" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">Fightcade P2P Launcher</a></strong>
+            로비 서버에 의존하지 않고 P2P 직접 연결을 지원하는 런처
+          </li>
+          <li>
+            <strong><a href="https://github.com/Zansword/Fightcade-Overclocker-Universial" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">Fightcade Universal Trainer</a></strong>
+            공식 Fightcade FBNeo 릴리스에 후킹하여 CPU 클럭 값을 수정하는 트레이너
+          </li>
+          <li>
+            <strong><a href="https://github.com/Zansword/Arcanetmame-libretro" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">Arcanet-Mame-Libretro</a></strong>
+            Arcanet-mame의 라즈베리파이4 전용 커스텀 코어 프로젝트(Retropie)
+          </li>			  
+        </ul>
+      </section>
+
+
+      <div class="subpage-actions">
+        <a href="../index.html" class="secondary-btn" data-i18n="back.home">돌아가기</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-brand" src="../assets/resources/arcanet-logo-monochrome.svg" alt="Project Arcanet" />
+    <p>&copy; 2026 Project Arcanet. All rights reserved.</p>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

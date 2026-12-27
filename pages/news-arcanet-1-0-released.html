@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCANET 1.0 Released! — Project Arcanet</title>
+  <link rel="icon" href="../assets/resources/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../assets/resources/arcanet-app-icon.svg" />
+  <link rel="apple-touch-icon" href="../assets/resources/arcanet-icon-180.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Project Arcanet Home">
+        <img class="brand-symbol" src="../assets/resources/arcanet-symbol.svg" alt="" aria-hidden="true" />
+        <span class="brand-name">ARCANET</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="intro.html" data-i18n="nav.intro">소개문</a>
+        <a href="overview.html" data-i18n="nav.overview">설명</a>
+        <a href="news.html" class="active" data-i18n="nav.news">소식</a>
+        <a href="download.html" data-i18n="nav.download">다운로드</a>
+        <a href="process.html" data-i18n="nav.process">개발 과정</a>
+        <a href="developer.html" data-i18n="nav.developer">About Developer</a>
+        <a href="support.html" data-i18n="nav.support">후원</a>
+      </nav>
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+        <span class="divider">/</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <span class="section-eyebrow">RELEASE · ARCANET 1.0</span>
+      <h1>ARCANET 1.0 Released!</h1>
+
+      <article class="subpage-card news-article release-article">
+        <div data-lang-block="ko">
+          <img class="news-article-logo" src="../assets/resources/arcanet-logo.svg" alt="Project ARCANET" />
+          <p><strong>ARCANET 1.0 최초 정식 릴리스를 배포합니다.</strong></p>
+
+          <h2 class="section-heading">주요 기능</h2>
+          <ul class="release-feature-list">
+            <li><strong>IPS 패치 지원</strong></li>
+            <li><strong>ROMDATA 클론롬 추가</strong></li>
+            <li><strong>LUA 기능 지원</strong><span>네트워크 통신 중에는 비활성화됩니다.</span></li>
+            <li><strong>4종류의 네트워크 연결 지원</strong><span>Lockstep · Host-Broadcast · Rollback · Hybrid Rollback</span></li>
+            <li><strong>릴레이 모드</strong><span>규칙에 따라 실시간으로 플레이어를 교체하며 플레이할 수 있습니다.</span></li>
+          </ul>
+
+          <h2 class="section-heading release-core-title">지원 코어 및 게임 <span>* 릴레이 모드 지원</span></h2>
+          <div class="release-core-grid">
+            <section><h3>Neo Geo</h3><ul class="release-game-list"><li class="relay-supported">KOF2002</li><li class="relay-supported">KOF2003</li><li class="relay-supported">Metal Slug</li><li class="relay-supported">Metal Slug 2</li><li class="relay-supported">Metal Slug 3</li><li class="relay-supported">Metal Slug X</li><li class="relay-supported">Metal Slug 4</li><li class="relay-supported">Metal Slug 5</li></ul></section>
+            <section><h3>CPS-1</h3><ul class="release-game-list"><li>Cadillacs and Dinosaurs</li></ul></section>
+            <section><h3>CPS-2</h3><ul class="release-game-list"><li>Dungeons &amp; Dragons: Shadow over Mystara</li><li>Dungeons &amp; Dragons: Tower of Doom</li></ul></section>
+            <section><h3>IREM M92</h3><ul class="release-game-list"><li>Ninja Baseball Batman</li></ul></section>
+            <section><h3>Namco System 11</h3><ul class="release-game-list"><li>Tekken</li><li>Tekken 2</li></ul></section>
+            <section><h3>Namco System 12</h3><ul class="release-game-list"><li>Tekken 3</li><li class="relay-supported">Tekken Tag Tournament</li></ul></section>
+            <section><h3>ZN-1</h3><ul class="release-game-list"><li>Tech Romancer</li></ul></section>
+            <section><h3>ZN-2</h3><ul class="release-game-list"><li>Beastorizer</li><li>Bloody Roar 2</li></ul></section>
+            <section><h3>PGM</h3><ul class="release-game-list"><li>Demon Front</li><li>Knights of Valour</li></ul></section>
+            <section><h3>Eolith</h3><ul class="release-game-list"><li>Fortress 2 Blue Arcade</li><li>BnB Arcade</li></ul></section>
+            <section><h3>Toaplan</h3><ul class="release-game-list"><li>Snow Bros. 2</li></ul></section>
+            <section><h3>Seibu</h3><ul class="release-game-list"><li>Seibu Cup Soccer</li></ul></section>
+          </div>
+        </div>
+
+        <div data-lang-block="en" style="display:none;">
+          <img class="news-article-logo" src="../assets/resources/arcanet-logo.svg" alt="Project ARCANET" />
+          <p><strong>ARCANET 1.0 is now officially released.</strong></p>
+          <h2 class="section-heading">Highlights</h2>
+          <ul class="release-feature-list">
+            <li><strong>IPS patch support</strong></li>
+            <li><strong>ROMDATA clone-ROM support</strong></li>
+            <li><strong>LUA support</strong><span>Disabled during network play.</span></li>
+            <li><strong>Four networking modes</strong><span>Lockstep · Host-Broadcast · Rollback · Hybrid Rollback</span></li>
+            <li><strong>Relay Mode</strong><span>Players can rotate into active play according to room rules.</span></li>
+          </ul>
+          <h2 class="section-heading release-core-title">Supported Cores &amp; Games <span>* Relay Mode supported</span></h2>
+          <div class="release-core-grid">
+            <section><h3>Neo Geo</h3><ul class="release-game-list"><li class="relay-supported">KOF2002</li><li class="relay-supported">KOF2003</li><li class="relay-supported">Metal Slug</li><li class="relay-supported">Metal Slug 2</li><li class="relay-supported">Metal Slug 3</li><li class="relay-supported">Metal Slug X</li><li class="relay-supported">Metal Slug 4</li><li class="relay-supported">Metal Slug 5</li></ul></section>
+            <section><h3>CPS-1</h3><ul class="release-game-list"><li>Cadillacs and Dinosaurs</li></ul></section>
+            <section><h3>CPS-2</h3><ul class="release-game-list"><li>Dungeons &amp; Dragons: Shadow over Mystara</li><li>Dungeons &amp; Dragons: Tower of Doom</li></ul></section>
+            <section><h3>IREM M92</h3><ul class="release-game-list"><li>Ninja Baseball Batman</li></ul></section>
+            <section><h3>Namco System 11</h3><ul class="release-game-list"><li>Tekken</li><li>Tekken 2</li></ul></section>
+            <section><h3>Namco System 12</h3><ul class="release-game-list"><li>Tekken 3</li><li class="relay-supported">Tekken Tag Tournament</li></ul></section>
+            <section><h3>ZN-1</h3><ul class="release-game-list"><li>Tech Romancer</li></ul></section>
+            <section><h3>ZN-2</h3><ul class="release-game-list"><li>Beastorizer</li><li>Bloody Roar 2</li></ul></section>
+            <section><h3>PGM</h3><ul class="release-game-list"><li>Demon Front</li><li>Knights of Valour</li></ul></section>
+            <section><h3>Eolith</h3><ul class="release-game-list"><li>Fortress 2 Blue Arcade</li><li>BnB Arcade</li></ul></section>
+            <section><h3>Toaplan</h3><ul class="release-game-list"><li>Snow Bros. 2</li></ul></section>
+            <section><h3>Seibu</h3><ul class="release-game-list"><li>Seibu Cup Soccer</li></ul></section>
+          </div>
+        </div>
+      </article>
+
+      <div class="subpage-actions">
+        <a href="news.html" class="secondary-btn">목록으로</a>
+        <a href="https://github.com/Zansword/project-arcanet/releases" target="_blank" rel="noopener" class="cta-btn">다운로드</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-brand" src="../assets/resources/arcanet-logo-monochrome.svg" alt="Project Arcanet" />
+    <p>&copy; 2026 Project Arcanet. All rights reserved.</p>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

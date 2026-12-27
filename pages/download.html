@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>다운로드 — Project Arcanet</title>
+  <link rel="icon" href="../assets/resources/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../assets/resources/arcanet-app-icon.svg" />
+  <link rel="apple-touch-icon" href="../assets/resources/arcanet-icon-180.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Project Arcanet Home">
+        <img class="brand-symbol" src="../assets/resources/arcanet-symbol.svg" alt="" aria-hidden="true" />
+        <span class="brand-name">ARCANET</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="intro.html" data-i18n="nav.intro">소개문</a>
+        <a href="overview.html" data-i18n="nav.overview">설명</a>
+        <a href="news.html" data-i18n="nav.news">소식</a>
+        <a href="download.html" class="active" data-i18n="nav.download">다운로드</a>
+        <a href="process.html" data-i18n="nav.process">개발 과정</a>
+        <a href="developer.html" data-i18n="nav.developer">About Developer</a>
+        <a href="support.html" data-i18n="nav.support">후원</a>
+      </nav>
+
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+        <span class="divider">/</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <span class="section-eyebrow" data-i18n="page.download.eyebrow"></span>
+      <h1 data-i18n="page.download.title"></h1>
+
+      
+      <!-- 상단 중앙 다운로드 바로가기 -->
+      <div class="dl-center-cta">
+        <a href="https://github.com/Zansword/project-arcanet/releases" target="_blank" rel="noopener" class="cta-btn">
+          <span data-lang-block="ko">다운로드 바로가기 (GitHub Releases)</span>
+          <span data-lang-block="en" style="display:none;">Go to Download (GitHub Releases)</span>
+        </a>
+      </div>
+
+      <!-- 1. 구성요소 -->
+      <section class="subpage-card">
+        <div data-lang-block="ko">
+          <h2 class="section-heading">구성요소</h2>
+          <ul class="component-list">
+            <li><strong>프론트엔드(.exe)</strong>사용자 인터페이스, 그래픽 렌더링, 사운드 출력 및 P2P/서버 네트워크 세션을 전담하는 Rust 기반 실행 계층입니다.</li>
+            <li><strong>아케이드 하드웨어 코어 라이브러리 (.dll)</strong>Neo Geo, Namco System 12 등 대상 기판의 CPU·메모리·주변 칩을 결정론적 구조로 에뮬레이션하는 C89 코어 모듈입니다.</li>
+            <li><strong>매치메이킹 서버 및 설정 파일 (.exe)</strong>유저가 직접 호스트 서버를 개설하고 관전·중도 참여 세션을 운영할 수 있는 커뮤니티용 add-on 서버입니다.(최대 200명)</li>
+          </ul>
+        </div>
+        <div data-lang-block="en" style="display:none;">
+          <h2 class="section-heading">Components</h2>
+          <ul class="component-list">
+            <li><strong>Frontend Executable (.exe)</strong>Rust-based frontend layer responsible for UI, graphics rendering, audio output, and network session control.</li>
+            <li><strong>Arcade Hardware Core Libraries (.dll)</strong>Deterministic C89 core modules emulating CPUs, memory maps, and custom hardware for boards like Neo Geo and Namco System 12.</li>
+            <li><strong>MatchMaking Server &amp; Configuration(.exe)</strong>Components enabling user-hosted lobbies, spectating, and drop-in multiplayer sessions.(Maximum 200)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. 지원 하드웨어 -->
+      <section class="subpage-card" id="supported-hardware">
+        <div data-lang-block="ko">
+          <h2 class="section-heading">지원 하드웨어</h2>
+          <p class="release-desc">ARCANET 코어가 대상으로 하는 아케이드 기판 계열입니다. 게임 타이틀별 지원 상태는 각 릴리스 상세 정보에서 확인할 수 있습니다.</p>
+        </div>
+        <div data-lang-block="en" style="display:none;">
+          <h2 class="section-heading">Supported Hardware</h2>
+          <p class="release-desc">Arcade hardware families targeted by ARCANET cores. See each release for title-specific status.</p>
+        </div>
+
+        <div class="hardware-grid" aria-label="Supported arcade hardware">
+          <div class="hardware-card"><span>SNK</span><strong>NEO GEO</strong></div>
+          <div class="hardware-card"><span>CAPCOM</span><strong>CPS-1</strong></div>
+          <div class="hardware-card"><span>CAPCOM</span><strong>CPS-2</strong></div>
+          <div class="hardware-card"><span>IREM</span><strong>M92</strong></div>
+          <div class="hardware-card"><span>SEIBU</span><strong>SPI SYSTEM</strong></div>
+          <div class="hardware-card"><span>NAMCO</span><strong>SYSTEM 11</strong></div>
+          <div class="hardware-card"><span>NAMCO</span><strong>SYSTEM 12</strong></div>
+          <div class="hardware-card"><span>CAPCOM / SONY</span><strong>ZN-1 / ZN-2</strong></div>
+          <div class="hardware-card"><span>IGS</span><strong>PGM</strong></div>
+          <div class="hardware-card"><span>EOLITH</span><strong>VEGA / EOLITH</strong></div>
+          <div class="hardware-card"><span>TOAPLAN</span><strong>TOAPLAN</strong></div>
+          <div class="hardware-card hardware-coming-soon hardware-obscured" aria-label="Coming Soon">
+            <strong>COMING SOON</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 하단 중앙 다운로드 바로가기 -->
+      <div class="dl-center-cta">
+        <a href="https://github.com/Zansword/project-arcanet/releases" target="_blank" rel="noopener" class="cta-btn">
+          <span data-lang-block="ko">다운로드 바로가기 (GitHub Releases)</span>
+          <span data-lang-block="en" style="display:none;">Go to Download (GitHub Releases)</span>
+        </a>
+      </div>
+
+
+      <div class="subpage-actions">
+        <a href="../index.html" class="secondary-btn" data-i18n="back.home">돌아가기</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-brand" src="../assets/resources/arcanet-logo-monochrome.svg" alt="Project Arcanet" />
+    <p>&copy; 2026 Project Arcanet. All rights reserved.</p>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

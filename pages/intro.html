@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소개문 — Project Arcanet</title>
+  <link rel="icon" href="../assets/resources/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../assets/resources/arcanet-app-icon.svg" />
+  <link rel="apple-touch-icon" href="../assets/resources/arcanet-icon-180.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Project Arcanet Home">
+        <img class="brand-symbol" src="../assets/resources/arcanet-symbol.svg" alt="" aria-hidden="true" />
+        <span class="brand-name">ARCANET</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="intro.html" class="active" data-i18n="nav.intro">소개문</a>
+        <a href="overview.html" data-i18n="nav.overview">설명</a>
+        <a href="news.html" data-i18n="nav.news">소식</a>
+        <a href="download.html" data-i18n="nav.download">다운로드</a>
+        <a href="process.html" data-i18n="nav.process">개발 과정</a>
+        <a href="developer.html" data-i18n="nav.developer">About Developer</a>
+        <a href="support.html" data-i18n="nav.support">후원</a>
+      </nav>	  
+	  
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+        <span class="divider">/</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <span class="divider">/</span>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main intro-page">
+    <div class="intro-page-backdrop" aria-hidden="true"></div>
+    <div class="container">
+      <span class="section-eyebrow" data-i18n="page.intro.eyebrow"></span>
+      <h1 data-i18n="page.intro.title"></h1>
+      <article class="subpage-card">
+        <div class="prose-block" data-lang-block="ko">
+          <p><strong>ARCANET</strong> 프로젝트는 <em>Arcade</em>와 <em>Network</em>를 줄인 합성어로, 네트워크 통신을 통해 아케이드 게임을 원격으로 입력을 교환하며 플레이하기 위한 에뮬레이터 프로젝트입니다.</p>
+          <p>이와 같은 용도의 프로그램은 과거 모든 아케이드 에뮬레이터의 시작점이었던 MAME가 한창 개발되던 2000년대에 처음 등장했기에 제가 처음으로 개발한 프로젝트는 아닙니다. 당시의 기술력으로는 근접한 지역 간의 통신이 한계였지만, 이를 처음으로 뚫어낸 것이 바로 2000년대, Rollback 넷코드와 함께 등장한 <strong>GGPO</strong>였습니다.</p>
+          <p>그 과정에서 아케이드 에뮬레이터 역시 많은 발전이 있었으며, MAME는 이후 3D 아케이드 게임들이 등장하던—PSX(플레이스테이션1) CPU가 활발하게 사용되던—시기의 게임들의 에뮬레이션이 점차 사용 가능한 단계에 돌입하기 시작합니다.</p>
+          <p>이때를 기점으로 MAME의 에뮬레이터 구조가 복잡해지기 시작합니다. 이는 점차 Rollback 넷코드를 실사용하기 어려운 구조로 바뀌기 시작하면서, MAME의 유일한 통신용 프로그램 <strong>카일레라(Kaillera)</strong>와의 호환성이 깨지기 시작한 시점과 거의 비슷한 시기입니다.</p>
+          <p>이후 과거의 컴퓨터를 에뮬레이팅하는 <strong>'MESS'</strong> 프로젝트가 MAME와 본격적으로 통합되는 2015년을 기점으로 성능보다 정확도를 점차 우선하기 시작하게 되면서 MAME는 더 이상 온라인 대전용으로 사용하기 어려워졌고, 이 역할은 당시 GGPO가 처음으로 적용된 <strong>Final Burn Alpha</strong>가 그 자리를 대신하게 됩니다.</p>
+          <p>하지만 Final Burn Alpha는 가볍고 실용적인 구조를 채택하면서, 당시 MAME에서도 도전적이던 3D 하드웨어 에뮬레이션을 내려놓고 검증된 2D 아케이드에 집중합니다. 그 과정에서 3D 아케이드 게임들의 네트워크 활성화는 점차 잊혀졌으며, 오히려 점차 무거워진 MAME로 인하여 <em>"3D 아케이드를 위해서는 고성능 PC가 필수"</em>라는 관념이 생겨나기 시작했고, 점차 아케이드 에뮬레이터의 주역을 후발주자들에게 넘겨주게 됩니다.</p>
+          <p>제 시작은 네오지오 <strong>메탈슬러그(Metal Slug)</strong> 시리즈들을 처리 지연 없는 조건에서 Rollback 넷코드를 적용한 상태에서 사람들이 관전과 중도 참여를 자유롭게 즐기며, 카일레라처럼 자유롭게 커뮤니티를 구성하면서 메탈슬러그라는 게임이 우리 세대를 넘어 다음 세대들에게 같이 놀 수 있는 환경(인프라)을 남겨주고 싶다는 것이었습니다.</p>
+          <p>그 과정에서 <strong>"철권 태그 토너먼트"</strong>라는 게임을 통한 한 만남이 있었습니다. 그와의 대화를 통해 2020년의 3D 아케이드 게임 커뮤니티는 아직 2000년대의 Kaillera에서 멈춰 있다는 걸 알게 되었습니다. 당시 3D 아케이드에 전혀 관심이 없었던 제 개인 블로그까지 찾아왔던 그 열정적인 모습에 마음이 움직여, 결국 제가 <strong>남코 시스템 12</strong>를 포함한 3D 하드웨어 에뮬레이션에 대해서 조사하기 시작한 계기가 되었습니다. <span class="inline-note">(이에 대한 자세한 과정은 <a href="process.html">개발 과정</a>에 남겨두었습니다.)</span></p>
+          <div class="highlight-quote">
+            처리 지연이 없는 메탈슬러그 원격 통신 플레이, 안정적으로 사용할 수 있는 3~4인용 멀티 플레이, 잊혀진 3D 아케이드들의 네트워크 통신이 가능한 영구적으로 사용할 수 있는 Rollback 넷코드용 인프라.<br /><br />
+            에뮬레이터 개발자들에게 요구해도 들어주지 않았던 제 염원을 AI라는 도구와 함께 제가 보고 듣고, 경험했던 것들을 끌어내어 만들어낸 대답. 그것이 <strong>ARCANET</strong>입니다.
+          </div>
+          <p>저도 사람이기에, 완벽하다고 말하지 않겠습니다. 그러나 먼 훗날의 세대들이 그들의 다음 세대에게 남겨줄 ARCANET을 위해서, 제가 생각할 수 있는 모든 것을 담아보았습니다.</p>
+          <p>모든 게임을 전부 다루지는 못하겠지만, 적어도 제가 사랑했던 메탈슬러그 시리즈와 그 과정에서 만난 모든 인연들에게 조금이나마 도움이 될 수 있기를 바랍니다.</p>		  
+          <p><strong>미래의 플레이어 여러분, 당신들의 다음 세대를 잘 부탁합니다.</strong></p>
+
+          <div class="signature-block">
+            <span class="signature-date">In 2026, Since 2013.07</span>
+            <span class="signature-author">- Solo Developer Project Arcanet - Chamcham425 aka Zansword -</span>
+          </div>
+        </div>
+
+        <div class="prose-block" data-lang-block="en" style="display:none;">
+          <p><strong>ARCANET</strong> is a portmanteau of <em>Arcade</em> and <em>Network</em>—an emulator project built to let players exchange inputs remotely over a network and play arcade games together.</p>
+          <p>Programs with this purpose were not invented by me; they first appeared in the 2000s alongside MAME. Early networking was largely limited to nearby regions until <strong>GGPO</strong> arrived with rollback netcode and broke through that barrier.</p>
+          <p>Meanwhile, MAME evolved to emulate early 3D arcade hardware powered by PSX-class CPUs. As its architecture grew more complex and increasingly prioritized cycle/hardware accuracy—especially around the 2015 integration with <strong>MESS</strong>—state serialization became too heavy for practical rollback netplay, breaking compatibility with <strong>Kaillera</strong>. <strong>Final Burn Alpha</strong> stepped in with a lightweight design and GGPO, but set aside challenging 3D hardware to focus on proven 2D arcade boards, leaving 3D arcade netplay largely forgotten.</p>
+          <p>My own journey began with the Neo Geo <strong>Metal Slug</strong> series: I wanted a zero-delay rollback environment with free spectating, drop-in play, and user-driven communities like Kaillera, preserving an infrastructure that future generations could still play together.</p>
+          <p>Along the way, an encounter with a passionate <strong>Tekken Tag Tournament</strong> player—who visited my personal blog back when I had no interest in 3D arcades—showed me that 3D arcade communities in 2020 were still stuck in the 2000s Kaillera era. Moved by that passion, I resolved to help bring 3D hardware such as <strong>Namco System 12</strong> into modern rollback netplay. <span class="inline-note">(See <a href="process.html">Dev Process</a> for the full timeline.)</span></p>
+          <div class="highlight-quote">
+            Delay-free Metal Slug netplay, reliable 3–4 player multiplayer, and a lasting rollback netcode infrastructure for forgotten 3D arcade boards.<br /><br />
+            Built by combining everything I have seen, heard, and experienced with AI as a tool—that answer is <strong>ARCANET</strong>.
+          </div>
+          <p>Since I'm human too, I won't say it's perfect. But for the ARCANET that future generations will leave to their next, I have put together everything I could think of.</p>
+          <p>I can’t cover every game, but I hope this can be of some help to the Metal Slug series I loved and to everyone I met along the way.</p>		  
+          <p><strong>To the players of the future: please carry the next generation forward with care.</strong></p>
+
+          <div class="signature-block">
+            <span class="signature-date">In 2026, Since 2013.07</span>
+            <span class="signature-author">- Solo Developer Project Arcanet - Chamcham425 aka Zansword -</span>
+          </div>
+        </div>
+
+        <div class="prose-block" data-lang-block="ja" style="display:none;">
+          <p><strong>ARCANET</strong> は、<em>Arcade</em> と <em>Network</em> を組み合わせた名称です。ネットワークを通じて入力を遠隔で交換し、アーケードゲームを一緒に遊べるようにするエミュレータープロジェクトです。</p>
+          <p>この目的のプログラムを私が最初に作ったわけではありません。2000年代、アーケードエミュレーションの出発点だったMAMEが活発に開発されていた時代に登場しました。当時の通信環境では近隣地域での接続が限界でしたが、その壁を最初に越えたのが、Rollbackネットコードとともに現れた<strong>GGPO</strong>でした。</p>
+          <p>その後、アーケードエミュレーターは大きく進化し、MAMEでもPSX系CPUを多用した3Dアーケード基板のエミュレーションが次第に利用可能になりました。しかし、MAMEの内部構造は複雑化し、Rollbackネットコードによる状態の保存と復元が実用的な形で行いにくくなっていきました。これは、MAMEで唯一の主要な通信手段だった<strong>Kaillera</strong>との互換性が失われ始めた時期とも重なります。</p>
+          <p>さらに、2015年にコンピューター向けエミュレーター<strong>「MESS」</strong>がMAMEへ本格統合されてからは、性能よりも精密さが優先される傾向が強まり、MAMEはオンライン対戦用途では扱いにくくなりました。その役割を担ったのが、GGPOを採用した<strong>Final Burn Alpha</strong>です。一方で、軽量かつ実用的な構造を重視したFinal Burn Alphaは、当時のMAMEでも難題だった3D基板を対象外とし、検証済みの2D基板に集中しました。その結果、3Dアーケードゲームのネットワーク環境は徐々に取り残されていきました。</p>
+          <p>私の出発点は、NEO GEOの<strong>メタルスラッグ</strong>シリーズを、処理遅延のないRollbackネットコードで遊べるようにすることでした。観戦や途中参加も自由に行え、Kailleraのように利用者自身がコミュニティを築きながら、この世代を超えて次の世代も一緒に遊べる環境を残したいと考えました。</p>
+          <p>その途中で、<strong>「鉄拳タッグトーナメント」</strong>というゲームをきっかけに、一人の熱心なプレイヤーと出会いました。2020年の3Dアーケードコミュニティが、まだ2000年代のKailleraの時代に留まっていることを知ったのです。当時、私の3Dアーケードへの関心は高くありませんでしたが、個人ブログまで訪れてくれたその熱意に心を動かされ、<strong>Namco System 12</strong>を含む3D基板のエミュレーション調査を始めました。<span class="inline-note">（詳しい経緯は<a href="process.html">開発過程</a>をご覧ください。）</span></p>
+          <div class="highlight-quote">
+            遅延のないメタルスラッグの遠隔プレイ、安定した3〜4人のマルチプレイ、忘れられた3Dアーケード基板を長く接続し続けるRollbackネットコード基盤。<br /><br />
+            エミュレーター開発者に願っても実現できなかったものを、AIという道具とともに、私が見聞きし経験してきたすべてを引き出して作り上げた答え。それが<strong>ARCANET</strong>です。
+          </div>
+          <p>私も一人の人間です。完璧だとは言いません。しかし、遠い将来の世代がその次の世代へ受け継ぐARCANETのために、考え得る限りのものを詰め込みました。</p>
+          <p>すべてのゲームを扱うことはできませんが、少なくとも私が愛したメタルスラッグシリーズと、その過程で出会った人々の助けになることを願っています。</p>
+          <p><strong>未来のプレイヤーの皆さん、次の世代への継承をお願いします。</strong></p>
+
+          <div class="signature-block">
+            <span class="signature-date">In 2026, Since 2013.07</span>
+            <span class="signature-author">- Solo Developer Project Arcanet - Chamcham425 aka Zansword -</span>
+          </div>
+        </div>
+      </article>
+
+      <section class="subpage-card">
+        <h2 class="section-heading">Special Thanks</h2>
+        <div class="thanks-group">
+          <div class="thanks-box">
+            <h4>Communities (Naver Cafe) </h4>
+            <ul class="thanks-list">
+              <li><strong>&lt;메탈슬러그 컴뱃스쿨&gt;</strong></li>
+              <li><strong>&lt;^메탈슬러그^&gt;</strong></li>
+              <li><strong>&lt;EKMAME-Official Emul Korea&gt;</strong></li>
+            </ul>
+          </div>
+          <div class="thanks-box">
+            <h4>Discord Channels</h4>
+            <ul class="thanks-list">
+              <li><strong>&lt;Coin Rush&gt;</strong> · Republic of Korea</li>
+              <li><strong>&lt;달팽이의 쉼터&gt;</strong> · Republic of Korea</li>
+              <li><strong>&lt;Metal Slug Unity&gt;</strong> · International</li>
+            </ul>
+          </div>
+          <div class="thanks-box">
+            <h4>My Special bond &<p></p> defining relationship</h4>
+            <ul class="thanks-list">
+              <li><strong>HAM</strong> AKA 예니오</li>
+              <li><strong>Keshibill</strong></li>
+              <li><strong>Alice</strong> AKA KOFKILL</li>
+              <li><strong>썩은물</strong> · From Tekken Tag Tournament</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <div class="subpage-actions">
+        <a href="../index.html" class="secondary-btn" data-i18n="back.home">돌아가기</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-brand" src="../assets/resources/arcanet-logo-monochrome.svg" alt="Project Arcanet" />
+    <p>&copy; 2026 Project Arcanet. All rights reserved.</p>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>
