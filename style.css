@@ -873,7 +873,10 @@ img {
 /* Download CTA & Compatibility Table */
 .dl-center-cta {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 12px;
   margin: 24px 0;
 }
 

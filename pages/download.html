@@ -47,6 +47,7 @@
           <span data-lang-block="ko">다운로드 바로가기 (GitHub Releases)</span>
           <span data-lang-block="en" style="display:none;">Go to Download (GitHub Releases)</span>
         </a>
+        <a href="https://github.com/Zansword/Arcanet-Romdata" target="_blank" rel="noopener" class="secondary-btn">Romdata (GitHub)</a>
       </div>
 
       <!-- 1. 구성요소 -->
@@ -65,6 +66,25 @@
             <li><strong>Frontend Executable (.exe)</strong>Rust-based frontend layer responsible for UI, graphics rendering, audio output, and network session control.</li>
             <li><strong>Arcade Hardware Core Libraries (.dll)</strong>Deterministic C89 core modules emulating CPUs, memory maps, and custom hardware for boards like Neo Geo and Namco System 12.</li>
             <li><strong>MatchMaking Server &amp; Configuration(.exe)</strong>Components enabling user-hosted lobbies, spectating, and drop-in multiplayer sessions.(Maximum 200)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="subpage-card">
+        <div data-lang-block="ko">
+          <h2 class="section-heading">배포 및 호환성 안내</h2>
+          <ul class="component-list">
+            <li>Project ARCANET은 게임 ROM, BIOS, DAT/XML 목록 파일 등 저작권이 있는 바이너리나 외부 큐레이션 데이터를 배포 패키지에 포함하지 않습니다.</li>
+            <li>본 릴리스의 코어(<strong>.dll</strong>)는 MAME·FBNeo의 소스 코드를 복제·포팅하지 않고, 공개된 하드웨어 동작 명세를 참고해 독립적인 2단계 아키텍처로 재작성되었습니다.</li>
+            <li>MAME 표준 ROM 규격은 호환성 식별을 위한 기준 개념으로만 참고하며, <strong>ROMDATA</strong> 처리는 ARCANET에 정의된 대상 목록(부모롬 및 해당 클론롬)에 한정됩니다. 본 프로젝트는 MAME·FBNeo의 공식 파생 프로젝트나 승인·보증 대상이 아닙니다.</li>
+          </ul>
+        </div>
+        <div data-lang-block="en" style="display:none;">
+          <h2 class="section-heading">Distribution &amp; Compatibility</h2>
+          <ul class="component-list">
+            <li>Project ARCANET does not include copyrighted binaries or externally curated data—such as game ROMs, BIOS files, or DAT/XML lists—in its distribution packages.</li>
+            <li>The core libraries (<strong>.dll</strong>) in this release do not copy or port MAME or FBNeo source code. They are independently rewritten as a two-tier architecture using publicly documented hardware behavior.</li>
+            <li>The MAME standard ROM format is referenced only as a compatibility-identification concept. <strong>ROMDATA</strong> handling is limited to entries defined by ARCANET, including supported parent ROMs and their clone ROMs. This project is not an official derivative, endorsed project, or supported product of MAME or FBNeo.</li>
           </ul>
         </div>
       </section>
